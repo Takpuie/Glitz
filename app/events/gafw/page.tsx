@@ -169,7 +169,11 @@ export default function GafwPage() {
       <section id="day-1" className="container-editorial scroll-mt-32 py-16 md:py-24">
         <DayHeader index={0} />
         <Feature eyebrow="Day 1" title="The Beauty Forum" paragraphs={beautyForum.paragraphs} />
-        <Photos photos={beautyForum.photos} />
+        {/* Separate landscape and portrait grids so every frame shows uncropped. */}
+        <div className="mt-12 space-y-3 sm:space-y-4">
+          <PhotoGrid zoom={false} photos={beautyForum.landscape} />
+          <PhotoGrid zoom={false} photos={beautyForum.portrait} />
+        </div>
       </section>
 
       {/* 4–5. Day 2: Designers on the Rise, Designers' Cocktail Evening */}

@@ -14,7 +14,7 @@ export function SectionHead({ eyebrow, title, light = false, center = false }: {
 
 /** Masonry-style grid: wide photos span two columns. `tile="3/4"` matches 3:4
  * camera frames exactly, and its wide (3:2) tiles line up with two portrait tiles. */
-export function PhotoGrid({ photos, columns = 4, tile = "2/3" }: { photos: EditorialPhoto[]; columns?: 3 | 4; tile?: "2/3" | "3/4" }) {
+export function PhotoGrid({ photos, columns = 4, tile = "2/3", zoom = true }: { photos: EditorialPhoto[]; columns?: 3 | 4; tile?: "2/3" | "3/4"; zoom?: boolean }) {
   const portrait = tile === "3/4" ? "aspect-[3/4]" : "aspect-[2/3]";
   return (
     <div className={`grid grid-flow-dense grid-cols-2 gap-3 sm:gap-4 ${columns === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
@@ -26,7 +26,7 @@ export function PhotoGrid({ photos, columns = 4, tile = "2/3" }: { photos: Edito
             alt={photo.alt}
             fill
             sizes={photo.wide ? "(max-width: 1024px) 100vw, 50vw" : "(max-width: 1024px) 50vw, 25vw"}
-            className={tile === "3/4" ? "object-cover" : "object-cover object-[center_22%] transition-transform duration-700 group-hover:scale-105"}
+            className={tile === "3/4" || !zoom ? "object-cover" : "object-cover object-[center_22%] transition-transform duration-700 group-hover:scale-105"}
           />
           {photo.caption && (
             <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-4 pb-3 pt-10 font-nav text-[10px] uppercase tracking-widest2 text-paper">

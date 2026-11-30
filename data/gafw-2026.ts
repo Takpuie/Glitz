@@ -49,8 +49,33 @@ export const beautyForum = {
     "The forum brought together conversations and experiences centred on beauty, industry trends, innovation and the evolving influence of the beauty industry within the wider fashion ecosystem.",
     "It provided an opportunity for beauty professionals, enthusiasts and industry stakeholders to engage, exchange ideas and explore the relationship between beauty, identity and contemporary culture.",
   ],
-  /** Add Beauty Forum photography here (public/images/gafw-2026/beauty-*.jpg). */
-  photos: [] as EditorialPhoto[],
+  theme: "Sustainable Beauty by Design",
+  /** 3:2 landscape frames, shown two to a row. */
+  landscape: [
+    { src: img("beauty-backdrop"), alt: "The Beauty Forum backdrop: Sustainable Beauty by Design", caption: "Sustainable Beauty by Design", wide: true },
+    { src: img("beauty-host"), alt: "The host opening the Beauty Forum", caption: "Opening", wide: true },
+    { src: img("beauty-fireside"), alt: "Guests watching a fireside conversation at the Beauty Forum", caption: "In conversation", wide: true },
+    { src: img("beauty-panel-trio"), alt: "Three panellists on stage at the Beauty Forum", caption: "Panel", wide: true },
+    { src: img("beauty-panel"), alt: "Panel discussion on the Beauty Forum stage", caption: "Panel", wide: true },
+    { src: img("beauty-panel-group"), alt: "Panellists together on the Beauty Forum stage", caption: "The panel", wide: true },
+    { src: img("beauty-scentopia"), alt: "Scentopia fragrance display at W. Emporium", caption: "Scentopia at W. Emporium", wide: true },
+    { src: img("beauty-guests-group"), alt: "Speakers and guests of the Beauty Forum", caption: "Speakers and guests", wide: true },
+  ] as EditorialPhoto[],
+  /** 2:3 portrait frames. */
+  portrait: [
+    { src: img("beauty-speaker-pink"), alt: "Speaker at the Beauty Forum", caption: "On stage" },
+    { src: img("beauty-arrival-white-suit"), alt: "Guest arriving at the Beauty Forum", caption: "Arrivals" },
+    { src: img("beauty-speaker-orange"), alt: "Speaker at the Beauty Forum", caption: "On stage" },
+    { src: img("beauty-arrival-stripe"), alt: "Guest arriving at the Beauty Forum", caption: "Arrivals" },
+    { src: img("beauty-moderator-purple"), alt: "Moderator at the Beauty Forum", caption: "On stage" },
+    { src: img("beauty-arrival-burgundy"), alt: "Guest arriving at the Beauty Forum", caption: "Arrivals" },
+    { src: img("beauty-panellist-white"), alt: "Panellist at the Beauty Forum", caption: "On stage" },
+    { src: img("beauty-arrival-red"), alt: "Guest arriving at the Beauty Forum", caption: "Arrivals" },
+    { src: img("beauty-panellist"), alt: "Panellist at the Beauty Forum", caption: "On stage" },
+    { src: img("beauty-arrival-purple"), alt: "Guest arriving at the Beauty Forum", caption: "Arrivals" },
+    { src: img("beauty-arrival-pink"), alt: "Guest arriving at the Beauty Forum", caption: "Arrivals" },
+    { src: img("beauty-arrival-blue"), alt: "Guest arriving at the Beauty Forum", caption: "Arrivals" },
+  ] as EditorialPhoto[],
 };
 
 export const designersOnTheRise = {
