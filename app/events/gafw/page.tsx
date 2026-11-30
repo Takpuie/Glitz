@@ -113,14 +113,16 @@ function Photos({ photos, columns }: { photos: EditorialPhoto[]; columns?: 3 | 4
 export default function GafwPage() {
   return (
     <div>
-      {/* 1. Hero */}
-      <section className="bg-ink text-paper">
-        <div className="container-editorial grid grid-cols-1 items-center gap-10 py-14 md:grid-cols-12 md:gap-12 md:py-16">
-          <div className="md:col-span-7">
+      {/* 1. Hero: full width, framed so the models' faces stay in view */}
+      <section className="relative isolate overflow-hidden bg-ink text-paper">
+        <Image unoptimized src={gafw2026.hero} alt="Christie Brown finale walk at Glitz Africa Fashion Week 2026" fill priority sizes="100vw" className="-z-10 object-cover object-[center_42%] opacity-85" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/70 via-black/25 to-transparent" />
+        <div className="container-editorial flex min-h-[min(76vh,720px)] flex-col justify-end py-14 md:min-h-[min(84vh,820px)] md:py-20">
           <p className="font-nav text-[11px] uppercase tracking-widest2 text-paper/80">
             {gafw2026.dates} &nbsp;|&nbsp; {gafw2026.city}
           </p>
-          <h1 className="mt-4 max-w-4xl font-display text-5xl leading-[0.98] sm:text-7xl">
+          <h1 className="mt-4 max-w-4xl font-display text-5xl leading-[0.98] sm:text-7xl lg:text-8xl">
             Glitz Africa Fashion Week
             <span className="block italic text-[#d4af37]">2026</span>
           </h1>
@@ -128,11 +130,6 @@ export default function GafwPage() {
           <div className="mt-8 flex flex-wrap gap-4">
             <a href="#experience" className="inline-flex items-center justify-center rounded-sm bg-paper px-7 py-3 font-nav text-[11px] uppercase tracking-widest2 text-ink transition-colors hover:bg-gray-200">Explore the Week</a>
             <a href="#register-interest" className="inline-flex items-center justify-center rounded-sm border border-paper px-7 py-3 font-nav text-[11px] uppercase tracking-widest2 text-paper transition-colors hover:bg-paper hover:text-ink">Register Interest</a>
-          </div>
-          </div>
-          {/* Full 3:4 frame, so the photo is never cropped. */}
-          <div className="relative mx-auto aspect-[3/4] w-full max-w-md overflow-hidden rounded-md bg-gray-800 md:col-span-5 md:max-w-none">
-            <Image unoptimized src={gafw2026.hero} alt="Christie Brown finale walk at Glitz Africa Fashion Week 2026" fill priority sizes="(max-width: 768px) 100vw, 42vw" className="object-cover" />
           </div>
         </div>
       </section>
