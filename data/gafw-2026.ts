@@ -189,7 +189,7 @@ export const bloomDayTwo = {
     { src: img("attoh-andoh-white"), alt: "White blazer by Attoh Andoh", caption: "Attoh Andoh" },
     { src: img("lush-hair-heart"), alt: "Heart-shaped hair sculpture, Lush Hair Moment", caption: "Lush Hair Moment" },
     { src: img("lush-hair-sculpture"), alt: "Fan hair sculpture, Lush Hair Moment", caption: "Lush Hair Moment" },
-    { src: img("hertunba-fringe"), alt: "Hertunba raffia look", caption: "Hertunba" },
+    { src: img("hertunba-fringe-full"), alt: "Hertunba raffia look", caption: "Hertunba" },
     { src: img("hertunba-blue"), alt: "Hertunba cobalt fringe top", caption: "Hertunba" },
   ] as EditorialPhoto[],
   tradeTent:
