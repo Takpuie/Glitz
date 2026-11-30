@@ -30,7 +30,7 @@ export const gafwSlider: EditorialPhoto[] = [
   { src: img("lush-hair-portrait"), alt: "Sculpted hair piece, Lush Hair Moment", caption: "Lush Hair Moment" },
   { src: img("christie-brown-bronze"), alt: "Bronze draped look by Christie Brown", caption: "Christie Brown" },
   { src: img("hertunba-headwrap"), alt: "Hertunba look with headwrap", caption: "Hertunba" },
-  { src: img("botu-violet"), alt: "Violet volume gown by Botu", caption: "Botu" },
+  { src: img("botu-violet-full"), alt: "Violet volume gown by Botu", caption: "Botu" },
   { src: img("gown-red-tulle"), alt: "Red tulle gown on the Fashion in Bloom runway", caption: "Fashion in Bloom" },
   { src: img("ejiro-amos-tafiri-floral"), alt: "Olive gown with floral appliqué by Ejiro Amos Tafiri", caption: "Ejiro Amos Tafiri" },
   { src: img("metakay-ruffle"), alt: "Metakay red ruffle look", caption: "Metakay" },
@@ -40,7 +40,7 @@ export const gafwSlider: EditorialPhoto[] = [
   { src: img("stripe-menswear"), alt: "Striped look on the Fashion in Bloom runway", caption: "Fashion in Bloom" },
   { src: img("hertunba-stripe"), alt: "Hertunba striped bustier look", caption: "Hertunba" },
   { src: img("gown-violet"), alt: "Violet gown on the Fashion in Bloom runway", caption: "Fashion in Bloom" },
-  { src: img("pleated-lilac"), alt: "Pleated lilac dress, Fashion in Bloom Day Two", caption: "Fashion in Bloom" },
+  { src: img("pleated-lilac-full"), alt: "Pleated lilac dress, Fashion in Bloom Day Two", caption: "Fashion in Bloom" },
 ];
 
 export const beautyForum = {
@@ -179,9 +179,9 @@ export const bloomDayTwo = {
   closing:
     "From bold creative statements to refined craftsmanship and contemporary silhouettes, the designers presented collections that reflected the diversity, innovation and growing influence of African fashion.",
   photos: [
-    { src: img("botu-rose"), alt: "Sculpted yellow rose dress by Botu", caption: "Botu" },
+    { src: img("botu-rose-full"), alt: "Sculpted yellow rose dress by Botu", caption: "Botu" },
     { src: img("ejiro-amos-tafiri-pink"), alt: "Pink coat by Ejiro Amos Tafiri", caption: "Ejiro Amos Tafiri" },
-    { src: img("ejiro-amos-tafiri-red"), alt: "Burgundy organza by Ejiro Amos Tafiri", caption: "Ejiro Amos Tafiri" },
+    { src: img("ejiro-amos-tafiri-red-full"), alt: "Burgundy organza by Ejiro Amos Tafiri", caption: "Ejiro Amos Tafiri" },
     { src: img("dos-green"), alt: "Green printed look by DOS", caption: "DOS" },
     { src: img("dos-white"), alt: "White pleated dress by DOS", caption: "DOS" },
     { src: img("ometsey-ochre"), alt: "Ochre look by Ometsey", caption: "Ometsey" },
