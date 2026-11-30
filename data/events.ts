@@ -18,13 +18,13 @@ export const events: EventEdition[] = [
     slug: "gafw",
     name: "Glitz Africa Fashion Week",
     shortName: "GAFW",
-    tagline: "The continent's runway, four days in Accra.",
+    tagline: "Sustainable by Design: Shaping Africa's Fashion Future.",
     dates: "10–13 November 2026",
     venue: "The Underbridge Annex, Accra, Ghana",
-    image: "/images/gafw/group-finale-walk.jpg",
-    status: "On sale",
+    image: "/images/gafw-2026/finale-christie-brown.jpg",
+    status: "Archived",
     description:
-      "Runway, exhibitions and the Young Designers Showcase — GAFW 2026 brings together established houses and emerging talent from across Africa and the diaspora for its landmark four-day edition.",
+      "Four days of beauty, emerging talent, industry conversation and runway in Accra: the Beauty Forum, Designers on the Rise, the Business of Fashion Conversation, the Graduate Show and two nights of Fashion in Bloom.",
   },
   {
     slug: "gwoty",
@@ -86,80 +86,6 @@ export const events: EventEdition[] = [
     description:
       "The definitive celebration of style across fashion, entertainment and culture, with categories voted on by readers and a panel of editors.",
   },
-];
-
-export const gafwProgramme = [
-  {
-    day: "Day One",
-    date: "Tue 10 Nov",
-    theme: "Beauty Forum",
-    items: [
-      { time: "10:00–13:00", title: "Beauty Forum", venue: "W. Emporium" },
-    ],
-  },
-  {
-    day: "Day Two",
-    date: "Wed 11 Nov",
-    theme: "Young Design Talent Show",
-    items: [
-      { time: "15:00–18:00", title: "Young Design Talent Show", venue: "Viva Boutique" },
-    ],
-  },
-  {
-    day: "Day Three",
-    date: "Thu 12 Nov",
-    theme: "Private Show & Main Runway",
-    items: [
-      { time: "17:00–18:00", title: "Atafo & Christie Brown Private Show", venue: "The Underbridge" },
-      { time: "19:00–23:00", title: "Main Runway — Day 1", venue: "The Underbridge" },
-    ],
-  },
-  {
-    day: "Day Four",
-    date: "Fri 13 Nov",
-    theme: "Business, Graduate & Main Runway",
-    items: [
-      { time: "09:00–12:00", title: "Business of Fashion Seminar", venue: "The Underbridge" },
-      { time: "13:00–15:00", title: "Graduate Show", venue: "The Underbridge" },
-      { time: "17:00–23:00", title: "Main Runway — Day 2", venue: "The Underbridge" },
-    ],
-  },
-];
-
-export const gafwTickets = [
-  {
-    tier: "Runway — General",
-    price: "GHS 450",
-    detail: "Single-day mainstage runway access, Day Three or Day Four.",
-  },
-  {
-    tier: "Runway — VIP",
-    price: "GHS 1,200",
-    detail: "Front-section seating, VIP reception access, gift bag.",
-  },
-  {
-    tier: "Trade Tents Pass",
-    price: "GHS 150",
-    detail: "All-access to exhibitions and trade tents, Days One & Two.",
-  },
-  {
-    tier: "Full Festival Pass",
-    price: "GHS 2,800",
-    detail: "All four days, VIP runway seating, GAFW Village access.",
-  },
-  {
-    tier: "Table of 10 — Finale Gala",
-    price: "GHS 18,000",
-    detail: "Reserved table, finale runway and closing gala, Day Four.",
-  },
-];
-
-export const gafwGallery = [
-  { src: "/images/gafw/look-yellow-fringe.jpg", caption: "Asantewaa — beaded fringe collar" },
-  { src: "/images/gafw/look-red-rope-belt.jpg", caption: "Asantewaa — rope-belt evening look" },
-  { src: "/images/gafw/look-menswear-necklace.jpg", caption: "Menswear — beaded statement necklace" },
-  { src: "/images/gafw/accessory-crossbody-bag.jpg", caption: "Menswear — beaded crossbody" },
-  { src: "/images/gafw/accessory-beaded-backpack.jpg", caption: "Accessories — beaded backpack" },
 ];
 
 export function getEvent(slug: string) {

@@ -12,12 +12,14 @@ export function SectionHead({ eyebrow, title, light = false, center = false }: {
   );
 }
 
-/** Masonry-style grid: wide photos span two columns. */
-export function PhotoGrid({ photos, columns = 4 }: { photos: EditorialPhoto[]; columns?: 3 | 4 }) {
+/** Masonry-style grid: wide photos span two columns. `tile="3/4"` matches 3:4
+ * camera frames exactly, and its wide (3:2) tiles line up with two portrait tiles. */
+export function PhotoGrid({ photos, columns = 4, tile = "2/3" }: { photos: EditorialPhoto[]; columns?: 3 | 4; tile?: "2/3" | "3/4" }) {
+  const portrait = tile === "3/4" ? "aspect-[3/4]" : "aspect-[2/3]";
   return (
     <div className={`grid grid-flow-dense grid-cols-2 gap-3 sm:gap-4 ${columns === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
       {photos.map((photo) => (
-        <figure key={photo.src} className={`group relative overflow-hidden rounded-md bg-gray-200 ${photo.wide ? "col-span-2 aspect-[3/2]" : "aspect-[2/3]"}`}>
+        <figure key={photo.src} className={`group relative overflow-hidden rounded-md bg-gray-200 ${photo.wide ? "col-span-2 aspect-[3/2]" : portrait}`}>
           <Image
             unoptimized
             src={photo.src}
@@ -33,6 +35,38 @@ export function PhotoGrid({ photos, columns = 4 }: { photos: EditorialPhoto[]; c
           )}
         </figure>
       ))}
+    </div>
+  );
+}
+
+/** Endless, auto-scrolling photo strip (pauses on hover; static and scrollable
+ * with reduced motion). Uses the .film-reel styles in globals.css. */
+export function PhotoReel({ photos, label }: { photos: EditorialPhoto[]; label: string }) {
+  return (
+    <div className="film-reel relative overflow-hidden" role="region" aria-label={label}>
+      <div className="film-track flex w-max" style={{ animationDuration: `${photos.length * 4}s` }}>
+        {[false, true].map((duplicate) => (
+          <ul key={String(duplicate)} aria-hidden={duplicate || undefined} className="film-group flex shrink-0 gap-3 pr-3 sm:gap-4 sm:pr-4">
+            {photos.map((photo) => (
+              <li key={photo.src} className="relative aspect-[3/4] w-[62vw] shrink-0 overflow-hidden rounded-md bg-gray-800 sm:w-[300px] lg:w-[340px]">
+                <Image
+                  unoptimized
+                  src={photo.src}
+                  alt={duplicate ? "" : photo.alt}
+                  fill
+                  sizes="(max-width: 640px) 62vw, 340px"
+                  className="object-cover object-[center_22%]"
+                />
+                {photo.caption && (
+                  <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-4 pb-3 pt-10 font-nav text-[10px] uppercase tracking-widest2 text-paper">
+                    {photo.caption}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
     </div>
   );
 }

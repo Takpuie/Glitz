@@ -1,212 +1,284 @@
-import InitiativeMedia from "@/components/InitiativeMedia";
 import Image from "next/image";
 import Link from "next/link";
-import { gafwGallery, gafwProgramme, getEvent } from "@/data/events";
-import { getBackendEvent, type BackendEvent } from "@/lib/backend";
-import TicketSelector from "./TicketSelector";
+import type { Metadata } from "next";
 import EnquiryForm from "@/components/EnquiryForm";
+import InitiativeMedia from "@/components/InitiativeMedia";
+import { PeopleGrid, PhotoGrid, PhotoReel, SectionHead, type EditorialPhoto } from "@/components/EventEditorial";
+import {
+  beautyForum,
+  beyondTheRunway,
+  bloomDayOne,
+  bloomDayTwo,
+  businessOfFashion,
+  cocktailEvening,
+  designersOnTheRise,
+  gafw2026,
+  gafwAbout,
+  gafwSlider,
+  graduateShow,
+  privateShowcases,
+  tradeTent,
+  type RunwayDesigner,
+} from "@/data/gafw-2026";
 
+const SLUG = "gafw";
 const sponsors = ["Scent of Africa", "Lush Hair", "KIKO Milano", "Viva Boutique", "W. Emporium"];
+const description =
+  "Sustainable by Design: Shaping Africa's Fashion Future. Four days of beauty, emerging talent, industry conversation and runway in Accra, 10–13 November 2026.";
 
-const STATUS_LABELS: Record<string, string> = {
-  on_sale: "On sale",
-  applications_open: "Applications open",
-  save_the_date: "Save the date",
-  archived: "Archived",
+export const metadata: Metadata = {
+  title: gafw2026.name,
+  description,
+  alternates: { canonical: `/events/${SLUG}` },
+  openGraph: {
+    type: "website",
+    url: `/events/${SLUG}`,
+    title: gafw2026.name,
+    description,
+    images: [{ url: gafw2026.hero, alt: "Finale walk at Glitz Africa Fashion Week 2026" }],
+  },
+  twitter: { card: "summary_large_image", title: gafw2026.name, description, images: [gafw2026.hero] },
 };
 
-function formatDateRange(start: string, end: string | null) {
-  const startDate = new Date(`${start}T00:00:00Z`);
-  const opts: Intl.DateTimeFormatOptions = { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" };
-  if (!end || end === start) return startDate.toLocaleDateString("en-GB", opts);
-  const endDate = new Date(`${end}T00:00:00Z`);
-  const startDay = startDate.getUTCDate();
-  const endLabel = endDate.toLocaleDateString("en-GB", opts);
-  return `${startDay}–${endLabel}`;
+const days = [
+  { id: "day-1", n: "01", date: "Tuesday 10 November", title: "Beauty" },
+  { id: "day-2", n: "02", date: "Wednesday 11 November", title: "Emerging Talent" },
+  { id: "day-3", n: "03", date: "Thursday 12 November", title: "Main Runway Shows" },
+  { id: "day-4", n: "04", date: "Friday 13 November", title: "Industry Conversations & Main Runway Shows" },
+];
+
+function DayHeader({ index, light = false }: { index: number; light?: boolean }) {
+  const day = days[index];
+  return (
+    <div className={`mb-12 flex items-end gap-5 border-b pb-6 md:mb-16 md:gap-8 ${light ? "border-paper/20" : "border-ink/15"}`}>
+      <span className={`font-display text-7xl leading-none md:text-9xl ${light ? "text-[#d4af37]" : "text-ink/15"}`}>{day.n}</span>
+      <div className="pb-1 md:pb-3">
+        <p className={`font-nav text-[11px] uppercase tracking-widest2 ${light ? "text-paper/70" : "text-gray-600"}`}>
+          Day {index + 1} &middot; {day.date}
+        </p>
+        <h2 className="mt-2 font-display text-3xl leading-tight sm:text-5xl">{day.title}</h2>
+      </div>
+    </div>
+  );
 }
 
-function daysUntil(dateStr: string) {
-  const target = new Date(`${dateStr}T00:00:00Z`).getTime();
-  const now = Date.now();
-  return Math.max(Math.ceil((target - now) / (1000 * 60 * 60 * 24)), 0);
+function Prose({ paragraphs, light = false }: { paragraphs: string[]; light?: boolean }) {
+  return (
+    <div className={`space-y-4 text-base leading-relaxed ${light ? "text-paper/80" : "text-gray-700"}`}>
+      {paragraphs.map((p) => <p key={p}>{p}</p>)}
+    </div>
+  );
 }
 
-export default async function GafwPage() {
-  const staticFallback = getEvent("gafw")!;
-  let event: BackendEvent | undefined;
-  try { event = await getBackendEvent("gafw"); } catch { /* Use the local GAFW details below. */ }
-  event ??= {
-    id: -1,
-    name: staticFallback.name,
-    slug: staticFallback.slug,
-    tagline: staticFallback.tagline,
-    description: staticFallback.description,
-    venue: staticFallback.venue,
-    start_date: "2026-11-10",
-    end_date: "2026-11-13",
-    status: "save_the_date",
-    cover_image: { url: staticFallback.image, full_url: staticFallback.image, width: 1600, height: 1000 },
-    external_payment_url: "https://egtks.com/e/67969",
-    external_payment_label: "Get Tickets",
-    ticket_types: [],
-  };
-  event = {
-    ...event,
-    venue: staticFallback.venue,
-    start_date: "2026-11-10",
-    end_date: "2026-11-13",
-    description: event.description
-      .replace(/three days/gi, "four days")
-      .replace(/3-day/gi, "four-day"),
-  };
-  const paymentUrl = event.external_payment_url || "https://egtks.com/e/67969";
+function Feature({ eyebrow, title, paragraphs, light = false }: { eyebrow: string; title: string; paragraphs: string[]; light?: boolean }) {
+  return (
+    <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-12">
+      <div className="md:col-span-5">
+        <p className={`mb-3 font-nav text-[11px] uppercase tracking-widest2 ${light ? "text-[#d4af37]" : "text-gray-600"}`}>{eyebrow}</p>
+        <h3 className="font-display text-4xl leading-tight sm:text-5xl">{title}</h3>
+      </div>
+      <div className="md:col-span-7">
+        <Prose paragraphs={paragraphs} light={light} />
+      </div>
+    </div>
+  );
+}
 
+function Lineup({ title, designers, numbered = false, light = false }: { title: string; designers: RunwayDesigner[]; numbered?: boolean; light?: boolean }) {
+  const line = light ? "border-paper/15" : "border-ink/15";
+  return (
+    <div className="mt-12">
+      <p className={`mb-4 font-nav text-[11px] uppercase tracking-widest2 ${light ? "text-paper/70" : "text-gray-600"}`}>{title}</p>
+      <ol className={`grid grid-cols-1 border-l border-t sm:grid-cols-2 lg:grid-cols-3 ${line}`}>
+        {designers.map((d, i) => (
+          <li key={d.name} className={`flex items-baseline gap-4 border-b border-r px-5 py-4 ${line}`}>
+            {numbered && <span className={`w-6 shrink-0 font-nav text-[11px] tracking-wide ${light ? "text-paper/50" : "text-gray-500"}`}>{String(i + 1).padStart(2, "0")}</span>}
+            <span>
+              <span className="block font-display text-xl leading-tight">{d.name}</span>
+              {d.collection && <span className={`mt-1 block text-sm italic ${light ? "text-paper/70" : "text-gray-600"}`}>{d.collection}</span>}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+/** Photo grid that renders only once photography has been added to the data file. */
+function Photos({ photos, columns }: { photos: EditorialPhoto[]; columns?: 3 | 4 }) {
+  if (!photos.length) return null;
+  return <div className="mt-12"><PhotoGrid tile="3/4" photos={photos} columns={columns} /></div>;
+}
+
+export default function GafwPage() {
   return (
     <div>
-      {/* Hero */}
-      <section className="container-editorial grid grid-cols-1 items-center gap-10 py-14 md:grid-cols-2 md:gap-16 md:py-20">
-        <div>
-          <p className="eyebrow mb-4">
-            {STATUS_LABELS[event.status] ?? event.status} &middot; {formatDateRange(event.start_date, event.end_date)}{" "}
-            &middot; {event.venue}
+      {/* 1. Hero */}
+      <section className="relative isolate overflow-hidden bg-ink text-paper">
+        <Image unoptimized src={gafw2026.hero} alt="Christie Brown finale walk at Glitz Africa Fashion Week 2026" fill priority sizes="100vw" className="-z-10 object-cover object-[center_42%] opacity-85" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/70 via-black/25 to-transparent" />
+        <div className="container-editorial flex min-h-[min(76vh,720px)] flex-col justify-end py-14 md:min-h-[min(84vh,820px)] md:py-20">
+          <p className="font-nav text-[11px] uppercase tracking-widest2 text-paper/80">
+            {gafw2026.dates} &nbsp;|&nbsp; {gafw2026.city}
           </p>
-          <h1 className="font-display text-5xl leading-[1.03] sm:text-6xl">{event.name}</h1>
-          <p className="mt-5 max-w-md text-base text-gray-600">{event.description}</p>
+          <h1 className="mt-4 max-w-4xl font-display text-5xl leading-[0.98] sm:text-7xl lg:text-8xl">
+            Glitz Africa Fashion Week
+            <span className="block italic text-[#d4af37]">2026</span>
+          </h1>
+          <p className="mt-6 max-w-xl font-display text-xl italic text-paper/90 sm:text-2xl">{gafw2026.theme}</p>
           <div className="mt-8 flex flex-wrap gap-4">
-            <a href={paymentUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">{event.external_payment_label || "Get Tickets"}</a>
-            <a href="#apply" className="btn-outline">Apply: Young Designers</a>
+            <a href="#experience" className="inline-flex items-center justify-center rounded-sm bg-paper px-7 py-3 font-nav text-[11px] uppercase tracking-widest2 text-ink transition-colors hover:bg-gray-200">Explore the Week</a>
+            <a href="#register-interest" className="inline-flex items-center justify-center rounded-sm border border-paper px-7 py-3 font-nav text-[11px] uppercase tracking-widest2 text-paper transition-colors hover:bg-paper hover:text-ink">Register Interest</a>
           </div>
         </div>
-        <div className="photo-card relative aspect-[4/3] w-full bg-gray-200">
-          <Image
-            unoptimized
-            src={event.cover_image?.full_url ?? staticFallback.image}
-            alt={event.name}
-            fill
-            priority
-            sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-contain"
+      </section>
+
+      {/* 2. About */}
+      <section className="container-editorial py-16 md:py-24">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-12">
+          <div className="md:col-span-5">
+            <p className="eyebrow mb-3">About GAFW</p>
+            <h2 className="font-display text-4xl leading-tight sm:text-5xl">Sustainable by Design</h2>
+          </div>
+          <div className="space-y-5 text-lg leading-relaxed text-gray-700 md:col-span-7">
+            {gafwAbout.map((p) => <p key={p}>{p}</p>)}
+          </div>
+        </div>
+      </section>
+
+      {/* Sliding images */}
+      <section className="bg-ink py-12 text-paper md:py-16" aria-label="Runway highlights">
+        <PhotoReel photos={gafwSlider} label="Runway highlights from GAFW 2026" />
+      </section>
+
+      {/* The GAFW 2026 Experience */}
+      <section id="experience" className="container-editorial scroll-mt-32 pt-16 md:pt-24">
+        <SectionHead eyebrow="Four days in Accra" title="The GAFW 2026 Experience" />
+        <nav aria-label="Days" className="grid grid-cols-2 gap-px bg-ink/15 md:grid-cols-4">
+          {days.map((d, i) => (
+            <a key={d.id} href={`#${d.id}`} className="bg-paper p-5 transition-colors hover:bg-smoke">
+              <span className="font-nav text-[10.5px] uppercase tracking-widest2 text-gray-500">Day {i + 1} &middot; {d.date.split(" ").slice(1).join(" ")}</span>
+              <span className="mt-2 block font-display text-xl leading-tight">{d.title}</span>
+            </a>
+          ))}
+        </nav>
+      </section>
+
+      {/* 3. Day 1: Beauty Forum */}
+      <section id="day-1" className="container-editorial scroll-mt-32 py-16 md:py-24">
+        <DayHeader index={0} />
+        <Feature eyebrow="Day 1" title="The Beauty Forum" paragraphs={beautyForum.paragraphs} />
+        <Photos photos={beautyForum.photos} />
+      </section>
+
+      {/* 4–5. Day 2: Designers on the Rise, Designers' Cocktail Evening */}
+      <section id="day-2" className="hairline scroll-mt-32 bg-smoke">
+        <div className="container-editorial py-16 md:py-24">
+          <DayHeader index={1} />
+          <Feature
+            eyebrow="Emerging talent"
+            title="Designers on the Rise"
+            paragraphs={designersOnTheRise.paragraphs}
           />
-        </div>
-      </section>
+          <Lineup title="Featured designers" designers={designersOnTheRise.designers.map((name) => ({ name }))} numbered />
+          <Photos photos={designersOnTheRise.photos} />
 
-      {/* Countdown-style stats strip */}
-      <section className="hairline">
-        <div className="container-editorial grid grid-cols-2 divide-x divide-ink/15 border-x border-ink/15 md:grid-cols-4">
-          {[
-            { label: "Days", value: String(daysUntil(event.start_date)) },
-            { label: "Designers", value: "20+" },
-            { label: "Runway Shows", value: "4" },
-            { label: "Trade Tents", value: "35" },
-          ].map((s) => (
-            <div key={s.label} className="px-4 py-8 text-center">
-              <p className="font-display text-4xl sm:text-5xl">{s.value}</p>
-              <p className="eyebrow mt-2">{s.label}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Programme */}
-      <section className="container-editorial py-16 md:py-20">
-        <div className="mb-10 border-b border-ink/15 pb-5 md:mb-12">
-          <p className="eyebrow mb-2">Schedule</p>
-          <h2 className="font-display text-4xl sm:text-5xl">The Programme</h2>
-        </div>
-        <div className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-4">
-          {gafwProgramme.map((day) => (
-            <div key={day.day}>
-              <p className="font-nav text-[10.5px] uppercase tracking-widest2 text-gray-500">{day.date}</p>
-              <h3 className="mt-2 font-display text-2xl">{day.day}</h3>
-              <p className="mt-1 text-sm italic text-gray-600">{day.theme}</p>
-              <ul className="mt-5 space-y-4 border-t border-ink/10 pt-5">
-                {day.items.map((item) => (
-                  <li key={item.title} className="flex gap-4 text-sm">
-                    <span className="w-24 shrink-0 font-nav text-[11px] tracking-wide text-gray-500">{item.time}</span>
-                    <span>
-                      <span className="block">{item.title}</span>
-                      <span className="mt-1 block text-xs text-gray-500">{item.venue}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Tickets */}
-      <section id="tickets" className="hairline bg-smoke">
-        <div className="container-editorial py-16 md:py-20">
-          <div className="mb-10 border-b border-ink/15 pb-5 md:mb-12">
-            <p className="eyebrow mb-2">Ticketing</p>
-            <h2 className="font-display text-4xl sm:text-5xl">Choose Your Access</h2>
-          </div>
-          {paymentUrl ? (
-            <div className="text-center">
-              <p className="mx-auto max-w-xl text-sm text-gray-600">Tickets for this event are available through our official ticketing partner.</p>
-              <a href={paymentUrl} target="_blank" rel="noopener noreferrer" className="btn-primary mt-6 inline-flex">{event.external_payment_label || "Get Tickets"}</a>
-            </div>
-          ) : <TicketSelector slug={event.slug} ticketTypes={event.ticket_types} />}
-        </div>
-      </section>
-
-      {/* Applications */}
-      <section id="apply" className="container-editorial py-16 md:py-20">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
-          <div>
-            <p className="eyebrow mb-3">Open Call</p>
-            <h2 className="font-display text-4xl leading-tight sm:text-5xl">
-              Young Designers Showcase
-            </h2>
-            <p className="mt-5 max-w-md text-sm leading-relaxed text-gray-600 md:text-base">
-              GAFW's showcase gives emerging designers from across Africa and the
-              diaspora a mainstage runway slot. Applications are judged on
-              creativity, sustainability, craftsmanship and market potential.
-            </p>
-            <dl className="mt-8 grid grid-cols-2 gap-6 border-t border-ink/15 pt-6 text-sm">
-              <div>
-                <dt className="eyebrow mb-1">Deadline</dt>
-                <dd>30 September 2026</dd>
-              </div>
-              <div>
-                <dt className="eyebrow mb-1">Eligibility</dt>
-                <dd>Designers under 5 years in business</dd>
-              </div>
-            </dl>
-            <Link href="/nominate" className="btn-primary mt-8 inline-flex">Start Application</Link>
-          </div>
-          <div className="photo-card relative aspect-[4/5] w-full bg-gray-100">
-            <Image unoptimized src="/images/gafw/accessory-beaded-backpack.jpg" alt="Beaded backpack, GAFW runway" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+          <div className="mt-20 border-t border-ink/15 pt-16 md:mt-24 md:pt-20">
+            <Feature eyebrow="Networking & celebration" title="Designers' Cocktail Evening" paragraphs={cocktailEvening.paragraphs} />
+            <Photos photos={cocktailEvening.photos} />
           </div>
         </div>
       </section>
 
-      {/* Gallery */}
+      {/* 6. Day 3: Fashion in Bloom, Day One + Trade Tent */}
+      <section id="day-3" className="container-editorial scroll-mt-32 py-16 md:py-24">
+        <DayHeader index={2} />
+        <Feature eyebrow="Main runway" title="Fashion in Bloom | Day One" paragraphs={bloomDayOne.paragraphs} />
+        <Lineup title="Designers who showcased" designers={bloomDayOne.designers} />
+        <Photos photos={bloomDayOne.photos} />
+        <p className="mx-auto mt-12 max-w-3xl text-center font-display text-2xl leading-snug sm:text-3xl">{bloomDayOne.closing}</p>
+
+        <div className="mt-20 grid grid-cols-1 gap-10 border-t border-ink/15 pt-16 md:mt-24 md:grid-cols-12 md:gap-12 md:pt-20">
+          <div className="md:col-span-4">
+            <p className="eyebrow mb-3">ATAFO &amp; Christie Brown</p>
+            <h3 className="font-display text-4xl leading-tight">Private Showcases</h3>
+            <p className="mt-5 text-base leading-relaxed text-gray-700">{privateShowcases.text}</p>
+          </div>
+          <div className="md:col-span-8">
+            <PhotoGrid tile="3/4" photos={privateShowcases.photos} columns={4} />
+          </div>
+        </div>
+
+        <div className="mt-20 border-t border-ink/15 pt-16 md:mt-24 md:pt-20">
+          <Feature eyebrow="Alongside the runway" title="Trade Tent" paragraphs={tradeTent.paragraphs} />
+          <Photos photos={tradeTent.photos} />
+        </div>
+      </section>
+
+      {/* 7–8. Day 4: Business of Fashion, Graduate Show */}
+      <section id="day-4" className="scroll-mt-32 bg-ink text-paper">
+        <div className="container-editorial py-16 md:py-24">
+          <DayHeader index={3} light />
+          <Feature
+            light
+            eyebrow={`Theme: ${businessOfFashion.theme}`}
+            title="Business of Fashion Conversation"
+            paragraphs={businessOfFashion.paragraphs}
+          />
+          <div className="mt-12">
+            <p className="mb-4 font-nav text-[11px] uppercase tracking-widest2 text-paper/70">Moderator &amp; speakers</p>
+            <PeopleGrid light people={[businessOfFashion.moderator, ...businessOfFashion.speakers]} />
+          </div>
+          <div className="mt-12"><PhotoGrid tile="3/4" photos={businessOfFashion.photos} /></div>
+          <p className="mx-auto mt-12 max-w-3xl text-center font-display text-2xl leading-snug sm:text-3xl">{businessOfFashion.closing}</p>
+        </div>
+      </section>
+
       <section className="hairline bg-smoke">
-        <div className="container-editorial py-16 md:py-20">
-          <div className="mb-10 border-b border-ink/15 pb-5 md:mb-12">
-            <p className="eyebrow mb-2">On the Runway</p>
-            <h2 className="font-display text-4xl sm:text-5xl">From GAFW</h2>
-          </div>
-          <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-5">
-            {gafwGallery.map((g) => (
-              <div key={g.src}>
-                <div className="photo-card relative aspect-[3/4] w-full bg-gray-200">
-                  <Image unoptimized src={g.src} alt={g.caption} fill sizes="(max-width: 768px) 50vw, 20vw" className="object-cover" />
-                </div>
-                <p className="mt-3 font-nav text-[10.5px] uppercase tracking-widest2 text-gray-500">{g.caption}</p>
-              </div>
-            ))}
-          </div>
+        <div className="container-editorial py-16 md:py-24">
+          <Feature eyebrow="Day 4 · The next generation" title="Graduate Show" paragraphs={graduateShow.paragraphs} />
+          <Photos photos={graduateShow.photos} />
         </div>
       </section>
 
-      {/* Sponsors */}
-      <section id="register-interest" className="hairline scroll-mt-40">
+      {/* 9–10. Fashion in Bloom, Day Two + Trade Tent */}
+      <section className="container-editorial py-16 md:py-24">
+        <Feature eyebrow="Day 4 · Main runway" title="Fashion in Bloom | Day Two" paragraphs={bloomDayTwo.paragraphs} />
+        <Lineup title="Designers who showcased" designers={bloomDayTwo.designers} numbered />
+        <Photos photos={bloomDayTwo.photos} />
+        <p className="mx-auto mt-12 max-w-3xl text-center font-display text-2xl leading-snug sm:text-3xl">{bloomDayTwo.closing}</p>
+        <p className="mx-auto mt-6 max-w-2xl text-center text-sm text-gray-600">{bloomDayTwo.tradeTent}</p>
+      </section>
+
+      {/* 11. Closing feature */}
+      <section id="closing" className="relative isolate overflow-hidden bg-ink text-paper">
+        <Image unoptimized src={gafw2026.closing} alt="Hertunba finale walk at Glitz Africa Fashion Week 2026" fill sizes="100vw" className="-z-10 object-cover object-[center_4%] opacity-85" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/85 via-black/45 to-transparent" />
+        <div className="container-editorial flex min-h-[min(70vh,680px)] flex-col justify-end py-16 md:justify-center md:py-20">
+          <p className="font-nav text-[11px] uppercase tracking-widest2 text-[#d4af37]">A platform beyond the runway</p>
+          <p className="mt-6 max-w-2xl font-display text-3xl leading-tight sm:text-4xl lg:text-5xl">{beyondTheRunway.statement}</p>
+        </div>
+      </section>
+
+      <section className="container-editorial py-16 md:py-24">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-12">
+          <div className="md:col-span-5">
+            <p className="eyebrow mb-3">Closing</p>
+            <h2 className="font-display text-4xl leading-tight sm:text-5xl">A Platform Beyond the Runway</h2>
+          </div>
+          <div className="md:col-span-7"><Prose paragraphs={beyondTheRunway.paragraphs} /></div>
+        </div>
+        <div className="mt-12"><PhotoGrid tile="3/4" photos={beyondTheRunway.photos} /></div>
+      </section>
+
+      {/* Register interest */}
+      <section id="register-interest" className="hairline scroll-mt-40 bg-smoke">
         <div className="container-editorial max-w-2xl py-16">
+          <p className="eyebrow mb-3">The next edition</p>
           <h2 className="mb-8 font-display text-3xl">Register your interest</h2>
-          <EnquiryForm kind="event" event={{ slug: "gafw", name: "Glitz Africa Fashion Week" }} />
+          <EnquiryForm kind="event" event={{ slug: SLUG, name: "Glitz Africa Fashion Week" }} />
         </div>
       </section>
 
@@ -223,7 +295,7 @@ export default async function GafwPage() {
           </div>
         </div>
       </section>
-      <InitiativeMedia slug={"gafw"} />
+      <InitiativeMedia slug={SLUG} />
     </div>
   );
 }
