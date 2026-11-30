@@ -22,7 +22,7 @@ export const gafwAbout = [
 export const gafwSlider: EditorialPhoto[] = [
   { src: img("christie-brown-portrait"), alt: "Christie Brown look on the runway", caption: "Christie Brown" },
   { src: img("ejiro-amos-tafiri-lilac"), alt: "Lilac ruffled gown by Ejiro Amos Tafiri", caption: "Ejiro Amos Tafiri" },
-  { src: img("kumissa-cobalt"), alt: "Cobalt look by Kumissa", caption: "Kumissa" },
+  { src: img("kumissa-gown"), alt: "Cobalt column gown by Kumissa", caption: "Kumissa" },
   { src: img("botu-yellow"), alt: "Yellow ruffle dress by Botu", caption: "Botu" },
   { src: img("apricot-red-headpiece"), alt: "Apricot look with red headpiece", caption: "Apricot" },
   { src: img("dos-feather"), alt: "Black feathered dress by DOS", caption: "DOS" },
@@ -106,7 +106,7 @@ export const bloomDayOne = {
     { src: img("gown-emerald"), alt: "Emerald gown on the Fashion in Bloom runway", caption: "Fashion in Bloom" },
     { src: img("christie-brown-pleat"), alt: "Pleated Christie Brown gown", caption: "Christie Brown" },
     { src: img("kumissa-gown"), alt: "Cobalt column gown by Kumissa", caption: "Kumissa" },
-    { src: img("christie-brown-check"), alt: "Christie Brown printed two-piece", caption: "Christie Brown" },
+    { src: img("christie-brown-tulle"), alt: "Christie Brown tulle look", caption: "Christie Brown" },
     { src: img("metakay-navy"), alt: "Metakay navy and mustard look", caption: "Metakay" },
   ] as EditorialPhoto[],
 };
