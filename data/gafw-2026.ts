@@ -31,7 +31,7 @@ export const gafwSlider: EditorialPhoto[] = [
   { src: img("christie-brown-bronze"), alt: "Bronze draped look by Christie Brown", caption: "Christie Brown" },
   { src: img("hertunba-headwrap"), alt: "Hertunba look with headwrap", caption: "Hertunba" },
   { src: img("botu-violet-full"), alt: "Violet volume gown by Botu", caption: "Botu" },
-  { src: img("gown-red-tulle"), alt: "Red tulle gown on the Fashion in Bloom runway", caption: "Fashion in Bloom" },
+  { src: img("gown-red-tulle"), alt: "Red tulle gown by Iremitide", caption: "Iremitide" },
   { src: img("ejiro-amos-tafiri-floral"), alt: "Olive gown with floral appliqué by Ejiro Amos Tafiri", caption: "Ejiro Amos Tafiri" },
   { src: img("metakay-ruffle"), alt: "Metakay red ruffle look", caption: "Metakay" },
   { src: img("models-closeup"), alt: "Models in the Hertunba finale", caption: "Hertunba" },
