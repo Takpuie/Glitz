@@ -201,10 +201,10 @@ export default function GafwPage() {
         </div>
       </section>
 
-      {/* 6. Day 3: Fashion in Bloom, Day One + Trade Tent */}
+      {/* 6. Day 3: GAFW’26 Day One + Trade Tent */}
       <section id="day-3" className="container-editorial scroll-mt-32 py-16 md:py-24">
         <DayHeader index={2} />
-        <Feature eyebrow="Main runway" title="Fashion in Bloom | Day One" paragraphs={bloomDayOne.paragraphs} />
+        <Feature eyebrow="Main runway" title="GAFW’26 Day One" paragraphs={bloomDayOne.paragraphs} />
         <Lineup title="Designers who showcased" designers={bloomDayOne.designers} />
         <Photos photos={bloomDayOne.photos} />
         <p className="mx-auto mt-12 max-w-3xl text-center font-display text-2xl leading-snug sm:text-3xl">{bloomDayOne.closing}</p>
@@ -252,9 +252,9 @@ export default function GafwPage() {
         </div>
       </section>
 
-      {/* 9–10. Fashion in Bloom, Day Two + Trade Tent */}
+      {/* 9–10. GAFW’26 Day Two + Trade Tent */}
       <section className="container-editorial py-16 md:py-24">
-        <Feature eyebrow="Day 4 · Main runway" title="Fashion in Bloom | Day Two" paragraphs={bloomDayTwo.paragraphs} />
+        <Feature eyebrow="Day 4 · Main runway" title="GAFW’26 Day Two" paragraphs={bloomDayTwo.paragraphs} />
         <Lineup title="Designers who showcased" designers={bloomDayTwo.designers} numbered />
         <Photos photos={bloomDayTwo.photos} />
         <p className="mx-auto mt-12 max-w-3xl text-center font-display text-2xl leading-snug sm:text-3xl">{bloomDayTwo.closing}</p>
