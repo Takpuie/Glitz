@@ -217,7 +217,7 @@ export const businessOfFashion = {
     "The conversation reinforced the importance of collaboration, investment, responsible production and stronger business structures in building a competitive and sustainable African fashion industry.",
   photos: [
     { src: img("bof-speakers-group"), alt: "Speakers and guests of the Business of Fashion Conversation", caption: "Business of Fashion Conversation", wide: true },
-    { src: img("bof-moderator"), alt: "Edwina Kulego at the Business of Fashion Conversation", caption: "Edwina Kulego" },
+    { src: img("bof-moderator"), alt: "Guest at the Business of Fashion Conversation", caption: "Guests" },
     { src: img("bof-speaker-lime"), alt: "Panellist speaking at the Business of Fashion Conversation" },
     { src: img("bof-panel-wide"), alt: "The Business of Fashion panel on stage", wide: true },
     { src: img("bof-speaker-green"), alt: "Panellist speaking at the Business of Fashion Conversation" },
