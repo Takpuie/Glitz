@@ -64,17 +64,17 @@ export const beautyForum = {
   /** 2:3 portrait frames. */
   portrait: [
     { src: img("beauty-speaker-pink"), alt: "Speaker at the Beauty Forum", caption: "On stage" },
-    { src: img("beauty-arrival-white-suit"), alt: "Guest arriving at the Beauty Forum", caption: "Arrivals" },
+    { src: img("beauty-arrival-white-suit"), alt: "Guest arriving at the Beauty Forum", caption: "Guests" },
     { src: img("beauty-speaker-orange"), alt: "Speaker at the Beauty Forum", caption: "On stage" },
-    { src: img("beauty-arrival-stripe"), alt: "Guest arriving at the Beauty Forum", caption: "Arrivals" },
+    { src: img("beauty-arrival-stripe"), alt: "Guest arriving at the Beauty Forum", caption: "Guests" },
     { src: img("beauty-moderator-purple"), alt: "Moderator at the Beauty Forum", caption: "On stage" },
-    { src: img("beauty-arrival-burgundy"), alt: "Guest arriving at the Beauty Forum", caption: "Arrivals" },
+    { src: img("beauty-arrival-burgundy"), alt: "Guest arriving at the Beauty Forum", caption: "Guests" },
     { src: img("beauty-panellist-white"), alt: "Panellist at the Beauty Forum", caption: "On stage" },
-    { src: img("beauty-arrival-red"), alt: "Guest arriving at the Beauty Forum", caption: "Arrivals" },
+    { src: img("beauty-arrival-red"), alt: "Guest arriving at the Beauty Forum", caption: "Guests" },
     { src: img("beauty-panellist"), alt: "Panellist at the Beauty Forum", caption: "On stage" },
-    { src: img("beauty-arrival-purple"), alt: "Guest arriving at the Beauty Forum", caption: "Arrivals" },
-    { src: img("beauty-arrival-pink"), alt: "Guest arriving at the Beauty Forum", caption: "Arrivals" },
-    { src: img("beauty-arrival-blue"), alt: "Guest arriving at the Beauty Forum", caption: "Arrivals" },
+    { src: img("beauty-arrival-purple"), alt: "Guest arriving at the Beauty Forum", caption: "Guests" },
+    { src: img("beauty-arrival-pink"), alt: "Guest arriving at the Beauty Forum", caption: "Guests" },
+    { src: img("beauty-arrival-blue"), alt: "Guest arriving at the Beauty Forum", caption: "Guests" },
   ] as EditorialPhoto[],
 };
 
@@ -231,9 +231,9 @@ export const beyondTheRunway = {
   statement:
     "Glitz Africa Fashion Week 2026 was more than a showcase of collections. It was a celebration of creativity, an investment in emerging talent and a reflection of the future of African fashion.",
   photos: [
-    { src: img("arrivals-backdrop"), alt: "Guests at the GAFW'26 backdrop", caption: "Arrivals" },
+    { src: img("arrivals-backdrop"), alt: "Guests at the GAFW'26 backdrop", caption: "Guests" },
     { src: img("front-row-pair"), alt: "Guests on the front row", caption: "Front row" },
-    { src: img("arrivals-denim"), alt: "Guest arriving at GAFW 2026", caption: "Arrivals" },
+    { src: img("arrivals-denim"), alt: "Guest arriving at GAFW 2026", caption: "Guests" },
     { src: img("front-row-guests"), alt: "Guests at GAFW 2026", caption: "Front row" },
   ] as EditorialPhoto[],
 };
