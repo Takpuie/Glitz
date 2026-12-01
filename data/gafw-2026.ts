@@ -85,7 +85,28 @@ export const designersOnTheRise = {
     "Featuring a diverse selection of emerging designers, the showcase highlighted fresh perspectives, experimental design approaches and the creativity shaping the next chapter of African fashion.",
   ],
   designers: ["Bio", "Chiiponeal", "Rivermindstyle", "Winara", "C'Arles", "Rami", "EssLokita", "Ekasa", "Alpha Costume", "Joey", "Staay", "Owusu Waa"],
-  photos: [] as EditorialPhoto[],
+  /** 2:3 portrait frames. */
+  portrait: [
+    { src: img("rise-host"), alt: "Host opening the Designers on the Rise showcase", caption: "The showcase" },
+    { src: img("rise-backdrop-knit"), alt: "Guest at the Designers on the Rise backdrop", caption: "Designers on the Rise" },
+    { src: img("rise-stripes"), alt: "Striped look at the Designers on the Rise showcase", caption: "The showcase" },
+    { src: img("rise-backdrop-camera"), alt: "Guest at the Designers on the Rise backdrop", caption: "Designers on the Rise" },
+    { src: img("rise-denim"), alt: "Denim look presented at the showcase", caption: "The showcase" },
+    { src: img("rise-backdrop-skirt"), alt: "Guest in a printed skirt at the Designers on the Rise backdrop", caption: "Designers on the Rise" },
+    { src: img("rise-guest-pink"), alt: "Guest in pink at the showcase", caption: "Guests" },
+    { src: img("rise-backdrop-pair"), alt: "Two guests at the Designers on the Rise backdrop", caption: "Designers on the Rise" },
+    { src: img("rise-guest-laugh"), alt: "Guest laughing at the showcase", caption: "Guests" },
+    { src: img("rise-backdrop-stripes"), alt: "Guest in a striped skirt at the Designers on the Rise backdrop", caption: "Designers on the Rise" },
+    { src: img("rise-backdrop-duo"), alt: "Two guests at the Designers on the Rise backdrop", caption: "Designers on the Rise" },
+    { src: img("rise-backdrop-black"), alt: "Guest in black at the Designers on the Rise backdrop", caption: "Designers on the Rise" },
+  ] as EditorialPhoto[],
+  /** 3:4 portrait frames. */
+  standard: [
+    { src: img("rise-print-jacket"), alt: "Printed jacket at the Designers on the Rise showcase", caption: "The showcase" },
+    { src: img("rise-burgundy"), alt: "Guest in a burgundy dress", caption: "Guests" },
+    { src: img("rise-stripes-pair"), alt: "Two looks side by side at the showcase", caption: "The showcase" },
+    { src: img("rise-embrace"), alt: "Guests embracing at the showcase", caption: "Guests" },
+  ] as EditorialPhoto[],
 };
 
 export const cocktailEvening = {

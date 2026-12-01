@@ -186,7 +186,10 @@ export default function GafwPage() {
             paragraphs={designersOnTheRise.paragraphs}
           />
           <Lineup title="Featured designers" designers={designersOnTheRise.designers.map((name) => ({ name }))} numbered />
-          <Photos photos={designersOnTheRise.photos} />
+          <div className="mt-12 space-y-3 sm:space-y-4">
+            <PhotoGrid zoom={false} photos={designersOnTheRise.portrait} />
+            <PhotoGrid tile="3/4" photos={designersOnTheRise.standard} />
+          </div>
 
           <div className="mt-20 border-t border-ink/15 pt-16 md:mt-24 md:pt-20">
             <Feature eyebrow="Networking & celebration" title="Designers' Cocktail Evening" paragraphs={cocktailEvening.paragraphs} />
