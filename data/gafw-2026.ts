@@ -94,7 +94,32 @@ export const cocktailEvening = {
     "The evening provided an opportunity for meaningful connections, conversations and industry engagement ahead of the main runway presentations.",
     "It celebrated the people behind the collections and the wider creative community contributing to the growth of African fashion.",
   ],
-  photos: [] as EditorialPhoto[],
+  /** 3:2 landscape frames, shown two to a row. */
+  landscape: [
+    { src: img("cocktail-backdrop-trio"), alt: "Guests at The Boudoir by Lena Luxe x GAFW backdrop", caption: "Guests", wide: true },
+    { src: img("cocktail-speeches"), alt: "Speeches at the Designers' Cocktail Evening", caption: "The evening", wide: true },
+    { src: img("cocktail-table"), alt: "Guests talking over drinks", caption: "Guests", wide: true },
+    { src: img("cocktail-guests-talk"), alt: "Guests in conversation at The Boudoir", caption: "Guests", wide: true },
+    { src: img("cocktail-rails"), alt: "Guests browsing the rails at The Boudoir", caption: "The Boudoir by Lena Luxe", wide: true },
+    { src: img("cocktail-laughter"), alt: "Guests sharing a laugh", caption: "Guests", wide: true },
+    { src: img("cocktail-toast"), alt: "Guests with drinks at the Cocktail Evening", caption: "Guests", wide: true },
+    { src: img("cocktail-mingling"), alt: "Guests mingling at the Cocktail Evening", caption: "Guests", wide: true },
+  ] as EditorialPhoto[],
+  /** 2:3 portrait frames. */
+  portrait: [
+    { src: img("cocktail-trio"), alt: "Guests at the Cocktail Evening backdrop", caption: "Guests" },
+    { src: img("cocktail-host"), alt: "Host addressing guests", caption: "The evening" },
+    { src: img("cocktail-speakers"), alt: "Speakers beside a mannequin look", caption: "The evening" },
+    { src: img("cocktail-designer-speech"), alt: "Speaker addressing guests beside a mannequin look", caption: "The evening" },
+    { src: img("cocktail-embrace"), alt: "Two speakers embracing after the speeches", caption: "The evening" },
+    { src: img("cocktail-pair"), alt: "Guests at the GAFW backdrop", caption: "Guests" },
+    { src: img("cocktail-feathers"), alt: "Guest in a feathered black dress", caption: "Guests" },
+    { src: img("cocktail-group"), alt: "Group of guests at the backdrop", caption: "Guests" },
+    { src: img("cocktail-lace"), alt: "Guest in black lace", caption: "Guests" },
+    { src: img("cocktail-print"), alt: "Two guests at the Cocktail Evening", caption: "Guests" },
+    { src: img("cocktail-white-blouse"), alt: "Guest in a white blouse and cut-out skirt", caption: "Guests" },
+    { src: img("cocktail-navy"), alt: "Guest in a beaded navy waistcoat", caption: "Guests" },
+  ] as EditorialPhoto[],
 };
 
 export type RunwayDesigner = { name: string; collection?: string };

@@ -190,7 +190,10 @@ export default function GafwPage() {
 
           <div className="mt-20 border-t border-ink/15 pt-16 md:mt-24 md:pt-20">
             <Feature eyebrow="Networking & celebration" title="Designers' Cocktail Evening" paragraphs={cocktailEvening.paragraphs} />
-            <Photos photos={cocktailEvening.photos} />
+            <div className="mt-12 space-y-3 sm:space-y-4">
+              <PhotoGrid zoom={false} photos={cocktailEvening.landscape} />
+              <PhotoGrid zoom={false} photos={cocktailEvening.portrait} />
+            </div>
           </div>
         </div>
       </section>
