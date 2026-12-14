@@ -38,9 +38,9 @@ CATEGORIES = ["News", "Entertainment", "Fashion", "Hair & Beauty", "Lifestyle"]
 RETREAT_PLANS = [
     {
         "name": "Early Bird — full payment",
-        "description": "One full payment at the early bird rate, available until 15 December 2026.",
+        "description": "One full payment at the early bird rate, available until 18 December 2026.",
         "currency": "USD",
-        "available_until": date(2026, 12, 15),
+        "available_until": date(2026, 12, 18),
         "final_deadline": None,
         "installments": [("Full payment", 3300, 0)],
     },

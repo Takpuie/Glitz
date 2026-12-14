@@ -60,7 +60,7 @@ export const events: EventEdition[] = [
     image: "/images/sheboss/yacht-sunset-portrait.jpg",
     status: "On sale",
     description:
-      "Two conference days, four curated luxury dinners, a closing gala in the Agafay Desert, spa and wellness, and cultural visits to Jardin Majorelle and the Musée Yves Saint Laurent. Early bird $3,300 until 15 December 2026.",
+      "Two conference days, four curated luxury dinners, a closing gala in the Agafay Desert, spa and wellness, and cultural visits to Jardin Majorelle and the Musée Yves Saint Laurent. Early bird $3,300 until 18 December 2026.",
   },
   {
     slug: "sheboss-global",

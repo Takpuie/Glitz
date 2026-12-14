@@ -113,14 +113,14 @@ export const retreat = {
 // Prices mirror the ticket types on the Luma event (evt-LlzwbOZV5uksQk6),
 // which is where payment is actually taken. Change both together.
 
-/** Early bird closes when Luma stops selling it: 15 Dec 2026, 23:59 UTC. */
-export const EARLY_BIRD_CLOSES_AT = "2026-12-15T23:59:00Z";
+/** Early bird closes when Luma stops selling it: 18 Dec 2026, 23:59 UTC. */
+export const EARLY_BIRD_CLOSES_AT = "2026-12-18T23:59:00Z";
 
 export const earlyBird = {
   price: "$3,300",
   label: "One-time full payment",
-  deadline: "15 December 2026",
-  copy: "Secure the preferred rate of $3,300 with one full payment made on or before 15 December 2026. The early bird rate is reserved exclusively for full-payment registrations and is not available on the installment plan.",
+  deadline: "18 December 2026",
+  copy: "Secure the preferred rate of $3,300 with one full payment made on or before 18 December 2026. The early bird rate is reserved exclusively for full-payment registrations and is not available on the installment plan.",
 };
 
 export const standardFull = {
