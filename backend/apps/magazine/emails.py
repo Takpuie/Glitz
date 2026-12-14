@@ -28,7 +28,7 @@ def send_order_confirmation(order_id):
 
     send(Email(
         subject="Your Glitz Africa order is confirmed",
-        eyebrow="Glitz Magazine",
+        eyebrow="Glitz Africa Magazine",
         heading="Your order is confirmed.",
         preheader=f"Order {reference}: GHS {order.amount:,.2f}.",
         blocks=blocks,

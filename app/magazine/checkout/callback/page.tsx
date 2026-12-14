@@ -19,7 +19,7 @@ export default function MagazineCheckoutCallbackPage({
         </>
       )}
       <Link href="/magazine" className="btn-outline mt-10 inline-flex">
-        Back to Glitz Magazine
+        Back to Glitz Africa Magazine
       </Link>
     </div>
   );

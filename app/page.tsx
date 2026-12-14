@@ -72,7 +72,7 @@ export default async function Home() {
       <section className="hairline bg-smoke">
         <div className="container-editorial grid grid-cols-1 items-center gap-10 py-16 md:grid-cols-2 md:py-20">
           <div>
-            <p className="eyebrow mb-4">Glitz Magazine</p>
+            <p className="eyebrow mb-4">Glitz Africa Magazine</p>
             <h2 className="font-display text-4xl leading-[1.05] sm:text-5xl">
               Read Latest
               <br />
