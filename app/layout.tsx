@@ -38,13 +38,13 @@ export const metadata: Metadata = {
     siteName: "Glitz Africa",
     title: "Glitz Africa — Fashion. Power. Culture.",
     description: "The Pan-African home for fashion, culture, business and the people shaping what comes next.",
-    images: [{ url: "/images/gafw/hero-designer-and-model.jpg", width: 1600, height: 1000, alt: "Glitz Africa" }],
+    images: [{ url: "/images/og/home-hero.jpg", width: 1200, height: 630, alt: "Glitz Africa editorial: a model in a tan suit walking beside the water" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Glitz Africa — Fashion. Power. Culture.",
     description: "The Pan-African home for fashion, culture, business and the people shaping what comes next.",
-    images: ["/images/gafw/hero-designer-and-model.jpg"],
+    images: ["/images/og/home-hero.jpg"],
   },
 };
 
