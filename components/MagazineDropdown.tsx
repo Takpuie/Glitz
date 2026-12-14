@@ -7,7 +7,7 @@ export type EventLink = { name: string; slug: string };
 
 export default function MagazineDropdown({
   events,
-  label = "Glitz Magazine",
+  label = "Glitz Africa Magazine",
   href = "/magazine",
   overviewLabel = "Magazine & Issues",
   mobile = false,
